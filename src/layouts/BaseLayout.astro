@@ -1,0 +1,77 @@
+---
+import { seo } from '@/data/business';
+
+type Props = {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  twitterImage?: string;
+  robots?: string;
+  structuredData?: Record<string, unknown>;
+};
+
+const {
+  title = seo.title,
+  description = seo.description,
+  canonical = seo.canonical,
+  ogImage = seo.ogImage,
+  twitterImage = seo.twitterImage,
+  robots = 'index,follow',
+  structuredData,
+} = Astro.props;
+
+const baseUrl = Astro.site ?? new URL('https://aurora-cafe.vercel.app');
+const canonicalUrl = new URL(canonical, baseUrl);
+const ogUrl = new URL(ogImage, baseUrl);
+const twitterUrl = new URL(twitterImage, baseUrl);
+---
+
+<!doctype html>
+<html lang="en" class="bg-canvas text-text">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/tailwind.css" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl.toString()} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={seo.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl.toString()} />
+    <meta property="og:image" content={ogUrl.toString()} />
+    <meta property="og:image:alt" content={seo.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={twitterUrl.toString()} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f7f1e9" />
+    <meta name="color-scheme" content="light" />
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )}
+  </head>
+  <body>
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-espresso focus:px-4 focus:py-2 focus:text-cream"
+    >
+      Skip to content
+    </a>
+    <slot />
+    <script type="module">
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Calendar from '@lucide/astro/icons/calendar';
+import Leaf from '@lucide/astro/icons/leaf';
+
+type Props = {
+  feature: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    body: string;
+    bullets: string[];
+    image: {
+      src: string;
+      alt: string;
+    };
+  };
+  bookHref: string;
+};
+
+const { feature, bookHref } = Astro.props as Props;
+---
+
+<section class="section-shell section-padding" data-reveal>
+  <div class="grid gap-8 overflow-hidden rounded-[2rem] border border-line/70 bg-surface shadow-elevated lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+    <div class="p-6 sm:p-8 lg:p-12">
+      <span class="eyebrow">{feature.eyebrow}</span>
+      <h2 class="mt-5 max-w-xl text-3xl text-text sm:text-4xl lg:text-5xl">{feature.title}</h2>
+      <p class="mt-5 max-w-xl text-lg leading-8 text-muted">{feature.subtitle}</p>
+      <p class="mt-5 max-w-xl text-sm leading-7 text-muted">{feature.body}</p>
+
+      <div class="mt-8 grid gap-3 sm:grid-cols-2">
+        {feature.bullets.map((bullet) => (
+          <div class="flex items-center gap-3 rounded-2xl border border-line/70 bg-canvas px-4 py-3 text-sm text-text">
+            <Leaf class="h-4 w-4 shrink-0 text-olive" />
+            {bullet}
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+        <a href={bookHref} class="button-primary" data-cta="brunch-booking">
+          Book a Table
+          <Calendar class="h-4 w-4" />
+        </a>
+        <a href="#menu" class="button-secondary">
+          View the brunch menu
+          <ArrowRight class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+
+    <div class="relative min-h-[24rem] overflow-hidden lg:min-h-[34rem]">
+      <img
+        src={feature.image.src}
+        alt={feature.image.alt}
+        class="h-full w-full object-cover object-center"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(53,36,28,0.12)_100%)]"></div>
+      <div class="absolute bottom-5 left-5 right-5 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-[1.5rem] border border-white/20 bg-cream/90 p-4 text-text shadow-card backdrop-blur-sm">
+          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-espresso">Weekend brunch</p>
+          <p class="mt-2 text-lg text-text">Saturday and Sunday, served until 15:00.</p>
+        </div>
+        <div class="rounded-[1.5rem] border border-white/20 bg-cream/90 p-4 text-text shadow-card backdrop-blur-sm">
+          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-espresso">Workspace friendly</p>
+          <p class="mt-2 text-sm leading-7 text-muted">A slower pace, with room for conversation and laptops on weekdays.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

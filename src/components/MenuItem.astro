@@ -1,0 +1,33 @@
+---
+import type { MenuItem as MenuItemData } from '@/data/business';
+
+type Props = {
+  item: MenuItemData;
+};
+
+const { item } = Astro.props as Props;
+
+const dietaryLabel = {
+  vegetarian: 'Vegetarian',
+  vegan: 'Vegan',
+  seasonal: 'Seasonal',
+} as const;
+---
+
+<article class="menu-item-card">
+  <div class="flex items-start justify-between gap-4">
+    <div>
+      <h4 class="text-lg font-semibold text-text">{item.name}</h4>
+      <p class="mt-2 text-sm leading-7 text-muted">{item.description}</p>
+    </div>
+    <p class="shrink-0 text-base font-semibold text-espresso">{item.price}</p>
+  </div>
+
+  {item.dietary && item.dietary.length > 0 && (
+    <div class="mt-4 flex flex-wrap gap-2">
+      {item.dietary.map((label) => (
+        <span class="badge-soft">{dietaryLabel[label]}</span>
+      ))}
+    </div>
+  )}
+</article>

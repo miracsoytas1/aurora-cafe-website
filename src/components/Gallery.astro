@@ -1,0 +1,56 @@
+---
+import SectionHeading from '@/components/SectionHeading.astro';
+import GalleryLightbox from '@/components/GalleryLightbox.astro';
+import type { GalleryImage } from '@/data/business';
+
+type Props = {
+  images: GalleryImage[];
+  brandName: string;
+};
+
+const { images, brandName } = Astro.props as Props;
+---
+
+<section id="gallery" class="section-shell section-padding" data-reveal>
+  <SectionHeading
+    eyebrow="Gallery"
+    title="A quiet look at the light, texture and atmosphere inside Aurora."
+    description="Each frame is chosen to feel editorial, calm and genuinely café-focused."
+    align="center"
+  />
+
+  <div class="mt-12 grid auto-rows-[10rem] gap-4 sm:auto-rows-[12rem] lg:grid-cols-4 lg:auto-rows-[14rem]">
+    {images.map((image) => (
+      <button
+        type="button"
+        class:list={[
+          'group relative overflow-hidden rounded-[1.5rem] border border-line/70 bg-surface text-left shadow-card transition duration-300 ease-premium hover:-translate-y-1 hover:border-terracotta/25',
+          image.span ?? 'lg:col-span-1',
+        ]}
+        aria-label={`Open gallery image: ${image.caption}`}
+        data-gallery-trigger
+        data-gallery-src={image.src}
+        data-gallery-alt={image.alt}
+        data-gallery-caption={image.caption}
+      >
+        <img
+          src={image.src}
+          alt={image.alt}
+          class="h-full w-full object-cover object-center transition duration-500 ease-premium group-hover:scale-[1.04]"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(54,36,28,0.38)_100%)]"></div>
+        <span class="absolute bottom-4 left-4 rounded-full border border-white/20 bg-cream/90 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-espresso shadow-sm backdrop-blur-sm">
+          {image.caption}
+        </span>
+      </button>
+    ))}
+  </div>
+
+  <p class="mt-5 text-sm leading-7 text-muted">
+    Use Enter or click to open an image preview. Press Escape to close the preview and return to the gallery.
+  </p>
+
+  <GalleryLightbox brandName={brandName} />
+</section>

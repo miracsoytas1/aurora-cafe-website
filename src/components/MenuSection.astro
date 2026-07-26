@@ -1,0 +1,48 @@
+---
+import Leaf from '@lucide/astro/icons/leaf';
+import Sparkles from '@lucide/astro/icons/sparkles';
+import SectionHeading from '@/components/SectionHeading.astro';
+import MenuCategory from '@/components/MenuCategory.astro';
+import type { MenuCategory as MenuCategoryData, MenuNotice } from '@/data/business';
+
+type Props = {
+  categories: MenuCategoryData[];
+  notice: MenuNotice;
+};
+
+const { categories, notice } = Astro.props as Props;
+---
+
+<section id="menu" class="section-shell section-padding" data-reveal>
+  <SectionHeading
+    eyebrow="Menu"
+    title="A curated menu of coffee, brunch and fresh pastry favourites."
+    description="The menu stays focused so every item feels considered, seasonal and easy to navigate."
+  />
+
+  <div class="mt-12 grid gap-6 xl:grid-cols-2">
+    {categories.map((category) => (
+      <MenuCategory category={category} />
+    ))}
+  </div>
+
+  <div class="mt-6 grid gap-5 rounded-[1.75rem] border border-line/70 bg-surface/80 p-5 shadow-card md:grid-cols-[1fr_auto] md:items-center">
+    <div>
+      <p class="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.28em] text-espresso">
+        <Sparkles class="h-4 w-4" />
+        Menu notes
+      </p>
+      <h3 class="mt-3 text-xl text-text">{notice.title}</h3>
+      <p class="mt-3 max-w-2xl text-sm leading-7 text-muted">{notice.note}</p>
+    </div>
+
+    <div class="flex flex-wrap gap-2 md:justify-end">
+      {notice.items.map((item) => (
+        <span class="inline-flex items-center gap-2 rounded-full border border-terracotta/15 bg-terracotta/8 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-espresso">
+          <Leaf class="h-3.5 w-3.5" />
+          {item}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

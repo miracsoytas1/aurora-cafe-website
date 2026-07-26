@@ -1,0 +1,170 @@
+---
+import AnnouncementBar from '@/components/AnnouncementBar.astro';
+import About from '@/components/About.astro';
+import Benefits from '@/components/Benefits.astro';
+import BookingCTA from '@/components/BookingCTA.astro';
+import BrunchFeature from '@/components/BrunchFeature.astro';
+import Contact from '@/components/Contact.astro';
+import FeaturedItemCard from '@/components/FeaturedItemCard.astro';
+import Footer from '@/components/Footer.astro';
+import Gallery from '@/components/Gallery.astro';
+import Header from '@/components/Header.astro';
+import Hero from '@/components/Hero.astro';
+import MenuSection from '@/components/MenuSection.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Testimonials from '@/components/Testimonials.astro';
+import Visit from '@/components/Visit.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  about,
+  address,
+  announcement,
+  benefits,
+  booking,
+  businessName,
+  contact,
+  description,
+  email,
+  emailHref,
+  footer,
+  featuredItems,
+  gallery,
+  hero,
+  brunchFeature,
+  menuCategories,
+  menuNotice,
+  navigation,
+  openingHours,
+  phone,
+  phoneHref,
+  seo,
+  socialLinks,
+  testimonials,
+  visit,
+} from '@/data/business';
+
+const siteOrigin = Astro.site ?? new URL(seo.canonical);
+const absolute = (value: string) => new URL(value, siteOrigin).toString();
+
+const [weekdayHours = { day: '', hours: '07:30–20:00' }, weekendHours = { day: '', hours: '08:30–21:00' }] = openingHours;
+const [weekdayOpen = '07:30', weekdayClose = '20:00'] = weekdayHours.hours.split('–').map((part) => part.trim());
+const [weekendOpen = '08:30', weekendClose = '21:00'] = weekendHours.hours.split('–').map((part) => part.trim());
+
+const [streetAddress = '', postalCity = '00-561 Warsaw', country = 'Poland'] = address.split(',').map((part) => part.trim());
+const [postalCode = '00-561', ...cityParts] = postalCity.split(' ');
+const addressLocality = cityParts.join(' ') || 'Warsaw';
+
+const openingHoursSpecification = [
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: weekdayOpen,
+    closes: weekdayClose,
+  },
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Saturday', 'Sunday'],
+    opens: weekendOpen,
+    closes: weekendClose,
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CafeOrCoffeeShop',
+  name: businessName,
+  description,
+  url: seo.canonical,
+  telephone: phone,
+  email,
+  image: absolute(hero.image.src),
+  hasMenu: absolute('/#menu'),
+  menu: absolute('/#menu'),
+  priceRange: '12 PLN - 36 PLN',
+  servesCuisine: ['Coffee', 'Brunch', 'Pastries'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress,
+    postalCode,
+    addressLocality,
+    addressCountry: country === 'Poland' ? 'PL' : country,
+  },
+  openingHoursSpecification,
+  sameAs: socialLinks.map((link) => link.href),
+};
+---
+
+<BaseLayout title={seo.title} description={seo.description} canonical={seo.canonical} structuredData={structuredData}>
+  <AnnouncementBar announcement={announcement} />
+  <Header
+    navigation={navigation}
+    bookHref="#booking"
+    brandName={businessName}
+    phoneHref={phoneHref}
+    emailHref={emailHref}
+    reservationUrl={booking.reservationUrl}
+  />
+
+  <main id="content">
+    <Hero hero={hero} bookHref="#booking" servicesHref="#menu" visitHref="#visit" />
+
+    <MenuSection categories={menuCategories} notice={menuNotice} />
+
+    <section class="section-shell section-padding" data-reveal>
+      <SectionHeading
+        eyebrow="Seasonal favourites"
+        title="Three signature items that capture the café’s personality."
+        description="A small, edited selection of drinks and dishes that feel memorable without overcomplicating the menu."
+        align="center"
+      />
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-3">
+        {featuredItems.map((item) => (
+          <FeaturedItemCard item={item} bookHref="#booking" />
+        ))}
+      </div>
+    </section>
+
+    <About about={about} />
+    <Benefits benefits={benefits} />
+    <BrunchFeature feature={brunchFeature} bookHref="#booking" />
+    <Gallery images={gallery} brandName={businessName} />
+    <Testimonials testimonials={testimonials} />
+    <Visit
+      eyebrow={visit.eyebrow}
+      title={visit.title}
+      body={visit.body}
+      note={visit.note}
+      mapLabel={visit.mapLabel}
+      mapUrl={visit.mapUrl}
+      mapVisual={visit.mapVisual}
+      address={address}
+      phone={phone}
+      phoneHref={phoneHref}
+      email={email}
+      emailHref={emailHref}
+      openingHours={openingHours}
+    />
+    <BookingCTA booking={booking} phoneHref={phoneHref} emailHref={emailHref} />
+    <Contact
+      contact={contact}
+      address={address}
+      phone={phone}
+      phoneHref={phoneHref}
+      email={email}
+      emailHref={emailHref}
+      openingHours={openingHours}
+    />
+  </main>
+
+  <Footer
+    businessName={businessName}
+    description={footer.description}
+    navigation={navigation}
+    socialLinks={socialLinks}
+    openingHours={footer.openingHours}
+    address={address}
+    phoneHref={phoneHref}
+    emailHref={emailHref}
+  />
+</BaseLayout>

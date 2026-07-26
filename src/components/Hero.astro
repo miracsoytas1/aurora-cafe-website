@@ -1,0 +1,126 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Clock3 from '@lucide/astro/icons/clock-3';
+import Coffee from '@lucide/astro/icons/coffee';
+import Cookie from '@lucide/astro/icons/cookie';
+import Laptop from '@lucide/astro/icons/laptop';
+import Leaf from '@lucide/astro/icons/leaf';
+import Sparkles from '@lucide/astro/icons/sparkles';
+import Star from '@lucide/astro/icons/star';
+
+type Props = {
+  hero: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    primaryCta: string;
+    secondaryCta: string;
+    tertiaryCta: string;
+    hoursBadge: string;
+    trustBadge: string;
+    trust: string[];
+    image: {
+      src: string;
+      alt: string;
+    };
+  };
+  bookHref: string;
+  servicesHref: string;
+  visitHref: string;
+};
+
+const { hero, bookHref, servicesHref, visitHref } = Astro.props as Props;
+
+const trustIcons = [Coffee, Cookie, Leaf, Laptop] as const;
+---
+
+<section id="home" class="section-shell pt-10 sm:pt-14 lg:pt-16" data-reveal>
+  <div class="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+    <div class="max-w-2xl">
+      <span class="eyebrow">{hero.eyebrow}</span>
+      <h1 class="mt-6 max-w-2xl text-5xl leading-[0.96] text-text sm:text-6xl lg:text-7xl xl:text-[5.6rem]">
+        {hero.title}
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-8 text-muted sm:text-xl">
+        {hero.subtitle}
+      </p>
+
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+        <a href={servicesHref} class="button-primary" data-cta="hero-menu">
+          {hero.primaryCta}
+          <ArrowRight class="h-4 w-4" />
+        </a>
+        <a href={visitHref} class="button-secondary" data-cta="hero-visit">
+          {hero.secondaryCta}
+        </a>
+      </div>
+
+      <a href={bookHref} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-espresso transition hover:text-espresso-soft">
+        {hero.tertiaryCta}
+        <ArrowRight class="h-4 w-4" />
+      </a>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="inline-flex items-center gap-3 rounded-full border border-line/70 bg-surface px-4 py-3 text-sm text-text shadow-card">
+          <span class="flex items-center gap-1 text-terracotta" aria-hidden="true">
+            <Star class="h-4 w-4 fill-current" />
+            <Star class="h-4 w-4 fill-current" />
+            <Star class="h-4 w-4 fill-current" />
+            <Star class="h-4 w-4 fill-current" />
+            <Star class="h-4 w-4 fill-current" />
+          </span>
+          <span>{hero.trustBadge}</span>
+        </div>
+        <div class="inline-flex items-center gap-2 rounded-full border border-terracotta/20 bg-terracotta/10 px-4 py-3 text-sm text-espresso">
+          <Clock3 class="h-4 w-4" />
+          <span>{hero.hoursBadge}</span>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+        {hero.trust.map((item, index) => {
+          const Icon = trustIcons[index] ?? Sparkles;
+
+          return (
+            <div class="badge-soft justify-start gap-2 rounded-[999px] px-4 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-text">
+              <Icon class="h-3.5 w-3.5 text-espresso" />
+              {item}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="absolute -left-5 top-10 hidden h-28 w-28 rounded-full border border-terracotta/20 bg-terracotta/10 blur-2xl lg:block"></div>
+      <div class="absolute -right-8 bottom-12 hidden h-36 w-36 rounded-full border border-olive/15 bg-olive/10 blur-3xl lg:block"></div>
+
+      <figure class="relative overflow-hidden rounded-[2rem] border border-line/70 bg-surface shadow-elevated">
+        <img
+          src={hero.image.src}
+          alt={hero.image.alt}
+          class="h-full w-full object-cover object-center"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.02)_0%,rgba(52,35,27,0.18)_100%)]"></div>
+
+        <div class="absolute left-5 top-5 rounded-full border border-white/20 bg-cream/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-espresso shadow-sm backdrop-blur-sm">
+          {hero.hoursBadge}
+        </div>
+
+        <div class="absolute bottom-5 left-5 right-5 grid gap-3 sm:grid-cols-[1.2fr_0.8fr]">
+          <div class="rounded-[1.5rem] border border-white/20 bg-cream/90 p-4 text-text shadow-card backdrop-blur-sm">
+            <p class="text-xs font-semibold uppercase tracking-[0.28em] text-espresso">Morning ritual</p>
+            <p class="mt-2 text-lg text-text">Slow coffee, soft light and enough space to settle in.</p>
+          </div>
+          <div class="rounded-[1.5rem] border border-white/20 bg-cream/90 p-4 text-text shadow-card backdrop-blur-sm">
+            <p class="text-xs font-semibold uppercase tracking-[0.28em] text-espresso">{hero.trustBadge}</p>
+            <p class="mt-2 text-sm leading-6 text-muted">A calm, local café rhythm for workdays, meetings and brunch plans.</p>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>

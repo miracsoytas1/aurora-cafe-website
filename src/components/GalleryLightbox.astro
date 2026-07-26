@@ -1,0 +1,30 @@
+---
+type Props = {
+  brandName: string;
+};
+
+const { brandName } = Astro.props as Props;
+---
+
+<dialog class="w-[min(92vw,64rem)] rounded-[2rem] border border-line/70 bg-surface p-0 text-text shadow-elevated" data-gallery-dialog>
+  <div class="dialog-shell relative overflow-hidden rounded-[2rem]">
+    <button
+      type="button"
+      class="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-cream/90 text-text shadow-card backdrop-blur-sm transition hover:border-terracotta/30 hover:text-espresso"
+      aria-label="Close image preview"
+      data-gallery-close
+    >
+      <span aria-hidden="true" class="text-2xl leading-none">×</span>
+    </button>
+    <img
+      src=""
+      alt=""
+      class="max-h-[76vh] w-full object-cover object-center"
+      data-gallery-dialog-image
+    />
+    <div class="border-t border-line/70 bg-canvas px-5 py-4 sm:px-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.28em] text-espresso">{brandName}</p>
+      <p class="mt-2 text-lg text-text" data-gallery-dialog-caption></p>
+    </div>
+  </div>
+</dialog>

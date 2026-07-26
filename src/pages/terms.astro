@@ -1,0 +1,59 @@
+---
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  address,
+  booking,
+  businessName,
+  emailHref,
+  footer,
+  navigation,
+  openingHours,
+  phoneHref,
+  seo,
+  socialLinks,
+} from '@/data/business';
+---
+
+<BaseLayout title={`Terms | ${businessName}`} description={seo.description} canonical="/terms">
+  <Header
+    navigation={navigation}
+    bookHref="/#booking"
+    brandName={businessName}
+    phoneHref={phoneHref}
+    emailHref={emailHref}
+    reservationUrl={booking.reservationUrl}
+    homeHref="/#home"
+    navPrefix="/"
+  />
+
+  <main class="section-shell section-padding">
+    <article class="mx-auto max-w-3xl rounded-[2rem] border border-line/70 bg-surface p-8 shadow-elevated sm:p-10">
+      <span class="eyebrow">Terms</span>
+      <h1 class="mt-5 text-3xl text-text sm:text-4xl">Terms and conditions</h1>
+      <p class="mt-5 text-base leading-8 text-muted">
+        These are demonstration terms for the Aurora Café template. Replace them with legally reviewed content before using the project in production.
+      </p>
+
+      <div class="mt-8 space-y-5 text-sm leading-7 text-muted">
+        <p>Booking requests are confirmations only until the café replies during opening hours.</p>
+        <p>Please share dietary needs and accessibility requests as early as possible so the team can prepare.</p>
+        <p>All menu items, opening hours and availability can change with the season or supplier availability.</p>
+      </div>
+    </article>
+  </main>
+
+  <Footer
+    businessName={businessName}
+    description={footer.description}
+    navigation={navigation}
+    socialLinks={socialLinks}
+    openingHours={openingHours}
+    address={address}
+    phoneHref={phoneHref}
+    emailHref={emailHref}
+    homeHref="/#home"
+    navPrefix="/"
+  />
+</BaseLayout>

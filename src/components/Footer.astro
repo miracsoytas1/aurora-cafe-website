@@ -1,0 +1,127 @@
+---
+import Camera from '@lucide/astro/icons/camera';
+import Clock3 from '@lucide/astro/icons/clock-3';
+import ExternalLink from '@lucide/astro/icons/external-link';
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Navigation from '@lucide/astro/icons/navigation';
+import Phone from '@lucide/astro/icons/phone';
+import type { NavigationItem, SocialLink, OpeningHour } from '@/data/business';
+
+type Props = {
+  businessName: string;
+  description: string;
+  navigation: NavigationItem[];
+  socialLinks: SocialLink[];
+  openingHours: OpeningHour[];
+  address: string;
+  phoneHref: string;
+  emailHref: string;
+  homeHref?: string;
+  navPrefix?: string;
+};
+
+const {
+  businessName,
+  description,
+  navigation,
+  socialLinks,
+  openingHours,
+  address,
+  phoneHref,
+  emailHref,
+  homeHref = '#home',
+  navPrefix = '',
+} = Astro.props as Props;
+
+const socialIconMap = {
+  instagram: Camera,
+  facebook: ExternalLink,
+  maps: Navigation,
+} as const;
+---
+
+<footer class="border-t border-line/70 bg-surface/70">
+  <div class="section-shell py-12 sm:py-16">
+    <div class="grid gap-10 lg:grid-cols-[1.2fr_0.9fr_0.9fr_0.9fr]">
+      <div>
+        <a href={homeHref} class="inline-flex items-center gap-3">
+          <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-terracotta/20 bg-terracotta/10 text-sm font-semibold tracking-[0.28em] text-espresso">
+            A
+          </span>
+          <span>
+            <span class="block text-sm font-semibold uppercase tracking-[0.28em] text-text">{businessName}</span>
+            <span class="block text-[0.7rem] uppercase tracking-[0.28em] text-muted">Warsaw coffee shop</span>
+          </span>
+        </a>
+        <p class="mt-4 max-w-md text-sm leading-7 text-muted">{description}</p>
+        <p class="mt-5 flex items-start gap-3 text-sm leading-7 text-muted">
+          <MapPin class="mt-1 h-4 w-4 shrink-0 text-terracotta" />
+          <span>{address}</span>
+        </p>
+      </div>
+
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-espresso">Navigation</p>
+        <nav class="mt-5 grid gap-3" aria-label="Footer">
+          {navigation.map((item) => (
+            <a class="text-sm text-muted transition hover:text-text" href={`${navPrefix}${item.href}`}>
+              {item.label}
+            </a>
+          ))}
+          <a class="text-sm text-muted transition hover:text-text" href="/privacy">
+            Privacy Policy
+          </a>
+          <a class="text-sm text-muted transition hover:text-text" href="/terms">
+            Terms
+          </a>
+        </nav>
+      </div>
+
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-espresso">Opening hours</p>
+        <div class="mt-5 space-y-3 text-sm text-muted">
+          {openingHours.map((item) => (
+            <p>
+              {item.day}: {item.hours}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.3em] text-espresso">Contact</p>
+        <div class="mt-5 space-y-3 text-sm text-muted">
+          <a href={phoneHref} class="flex items-center gap-3 transition hover:text-text">
+            <Phone class="h-4 w-4 text-terracotta" />
+            Call the café
+          </a>
+          <a href={emailHref} class="flex items-center gap-3 transition hover:text-text">
+            <Mail class="h-4 w-4 text-terracotta" />
+            Send an email
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=ul.+Mokotowska+24,+00-561+Warsaw,+Poland" target="_blank" rel="noreferrer" class="flex items-center gap-3 transition hover:text-text">
+            <MapPin class="h-4 w-4 text-terracotta" />
+            Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-6 border-t border-line/70 pt-6 text-sm text-muted lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex flex-wrap gap-3">
+        {socialLinks.map((link) => {
+          const Icon = socialIconMap[link.icon];
+
+          return (
+            <a href={link.href} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 transition hover:text-text">
+              <Icon class="h-4 w-4 text-terracotta" />
+              {link.label}
+            </a>
+          );
+        })}
+      </div>
+      <p>© <span data-year></span> {businessName}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

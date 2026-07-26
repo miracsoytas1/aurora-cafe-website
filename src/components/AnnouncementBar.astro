@@ -1,0 +1,16 @@
+---
+import Sparkles from '@lucide/astro/icons/sparkles';
+
+type Props = {
+  announcement: string;
+};
+
+const { announcement } = Astro.props as Props;
+---
+
+<div class="border-b border-line/60 bg-surface/80">
+  <div class="section-shell flex items-center justify-center gap-2 py-3 text-center text-xs font-medium uppercase tracking-[0.26em] text-muted sm:text-sm">
+    <Sparkles class="h-4 w-4 shrink-0 text-terracotta" />
+    <p>{announcement}</p>
+  </div>
+</div>

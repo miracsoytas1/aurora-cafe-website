@@ -1,0 +1,58 @@
+---
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  address,
+  booking,
+  businessName,
+  description,
+  emailHref,
+  footer,
+  navigation,
+  openingHours,
+  phoneHref,
+  socialLinks,
+} from '@/data/business';
+---
+
+<BaseLayout title={`Page not found | ${businessName}`} description={description} canonical="/404" robots="noindex,follow">
+  <Header
+    navigation={navigation}
+    bookHref="/#booking"
+    brandName={businessName}
+    phoneHref={phoneHref}
+    emailHref={emailHref}
+    reservationUrl={booking.reservationUrl}
+    homeHref="/#home"
+    navPrefix="/"
+  />
+
+  <main class="section-shell section-padding">
+    <section class="mx-auto max-w-3xl rounded-[2rem] border border-line/70 bg-surface p-8 text-center shadow-elevated sm:p-12">
+      <span class="eyebrow">404</span>
+      <h1 class="mt-5 text-4xl text-text sm:text-5xl">We couldn’t find that page.</h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-muted">
+        The page you were looking for no longer exists or never existed. Use the links below to return to the café website.
+      </p>
+
+      <div class="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+        <a href="/#home" class="button-primary">Back to home</a>
+        <a href="/#menu" class="button-secondary">View the menu</a>
+      </div>
+    </section>
+  </main>
+
+  <Footer
+    businessName={businessName}
+    description={footer.description}
+    navigation={navigation}
+    socialLinks={socialLinks}
+    openingHours={openingHours}
+    address={address}
+    phoneHref={phoneHref}
+    emailHref={emailHref}
+    homeHref="/#home"
+    navPrefix="/"
+  />
+</BaseLayout>

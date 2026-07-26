@@ -1,0 +1,83 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import type { BookingContent } from '@/data/business';
+
+type Props = {
+  booking: BookingContent;
+};
+
+const { booking } = Astro.props as Props;
+const minDate = new Date().toISOString().slice(0, 10);
+---
+
+<form
+  class="soft-card p-6 sm:p-8"
+  action={booking.formAction}
+  method="post"
+  data-demo-form
+  data-success-message={booking.confirmationCopy}
+>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label class="mb-2 block text-sm font-medium text-text" for="booking-name">Name</label>
+      <input id="booking-name" name="name" type="text" autocomplete="name" required class="input-field" />
+    </div>
+
+    <div>
+      <label class="mb-2 block text-sm font-medium text-text" for="booking-email">Email</label>
+      <input id="booking-email" name="email" type="email" autocomplete="email" required class="input-field" />
+    </div>
+
+    <div>
+      <label class="mb-2 block text-sm font-medium text-text" for="booking-phone">Phone</label>
+      <input id="booking-phone" name="phone" type="tel" autocomplete="tel" required class="input-field" />
+    </div>
+
+    <div>
+      <label class="mb-2 block text-sm font-medium text-text" for="booking-date">Date</label>
+      <input id="booking-date" name="date" type="date" min={minDate} required class="input-field" />
+    </div>
+
+    <div>
+      <label class="mb-2 block text-sm font-medium text-text" for="booking-time">Time</label>
+      <input id="booking-time" name="time" type="time" step="900" required class="input-field" />
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="mb-2 block text-sm font-medium text-text" for="booking-guests">Number of guests</label>
+      <select id="booking-guests" name="guests" required class="input-field">
+        <option value="">Select guests</option>
+        <option value="1">1 guest</option>
+        <option value="2">2 guests</option>
+        <option value="3">3 guests</option>
+        <option value="4">4 guests</option>
+        <option value="5+">5+ guests</option>
+      </select>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="mb-2 block text-sm font-medium text-text" for="booking-message">Message</label>
+      <textarea
+        id="booking-message"
+        name="message"
+        rows="5"
+        minlength="10"
+        required
+        placeholder="Share seating notes, allergies or a preferred table."
+        class="input-field resize-none"
+      ></textarea>
+    </div>
+  </div>
+
+  <input type="text" name="company" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" data-honeypot />
+
+  <button type="submit" class="button-primary mt-6 w-full">
+    Send booking request
+    <ArrowRight class="h-4 w-4" />
+  </button>
+
+  <p class="mt-4 text-xs leading-6 text-muted">
+    {booking.supportNote}
+  </p>
+  <p class="mt-4 text-sm font-medium text-espresso" aria-live="polite" data-form-status></p>
+</form>

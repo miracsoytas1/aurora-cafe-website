@@ -1,0 +1,33 @@
+---
+import SectionHeading from '@/components/SectionHeading.astro';
+import TestimonialCard from '@/components/TestimonialCard.astro';
+import { testimonialsNote } from '@/data/business';
+import type { Testimonial } from '@/data/business';
+
+type Props = {
+  testimonials: Testimonial[];
+};
+
+const { testimonials } = Astro.props as Props;
+---
+
+<section id="reviews" class="section-shell section-padding" data-reveal>
+  <SectionHeading
+    eyebrow="Reviews"
+    title="Sample reviews for demonstration purposes."
+    description="These sample comments reflect the tone of a relaxed neighbourhood café and are included only to demonstrate the layout."
+    align="center"
+  />
+
+  <div class="mt-8 flex justify-center">
+    <span class="badge-soft">{testimonialsNote}</span>
+  </div>
+
+  <div class="mt-12 grid gap-5 lg:grid-cols-3">
+    {testimonials.map((testimonial, index) => (
+      <div style={`transition-delay: ${index * 60}ms`}>
+        <TestimonialCard testimonial={testimonial} />
+      </div>
+    ))}
+  </div>
+</section>

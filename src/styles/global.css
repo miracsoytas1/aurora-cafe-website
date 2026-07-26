@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: 247 241 233;
+  --color-canvas-soft: 240 231 220;
+  --color-surface: 255 251 246;
+  --color-surface-muted: 249 243 235;
+  --color-line: 221 207 191;
+  --color-text: 44 34 27;
+  --color-muted: 119 104 89;
+  --color-espresso: 93 61 44;
+  --color-espresso-soft: 132 92 66;
+  --color-terracotta: 184 104 77;
+  --color-terracotta-soft: 214 162 141;
+  --color-olive: 114 122 89;
+  --color-cream: 255 253 249;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --shadow-card: 0 18px 40px rgb(72 53 40 / 0.08);
+  --shadow-elevated: 0 28px 80px rgb(72 53 40 / 0.12);
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas text-text antialiased;
+  background-image:
+    radial-gradient(circle at top left, rgb(var(--color-terracotta) / 0.12), transparent 28%),
+    radial-gradient(circle at 82% 12%, rgb(var(--color-olive) / 0.08), transparent 22%),
+    linear-gradient(180deg, rgb(var(--color-canvas)), rgb(var(--color-canvas-soft)));
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+}
+
+body::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.22), transparent 82%);
+  opacity: 0.2;
+  z-index: -1;
+}
+
+::selection {
+  background: rgb(var(--color-terracotta));
+  color: rgb(var(--color-cream));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--color-espresso));
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+dialog::backdrop {
+  background: rgb(44 34 27 / 0.42);
+  backdrop-filter: blur(5px);
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-espresso/15 bg-espresso/5 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-espresso;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-espresso px-6 py-3 text-sm font-semibold text-cream transition duration-300 ease-premium hover:-translate-y-0.5 hover:bg-espresso-soft focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-espresso/15 bg-surface px-6 py-3 text-sm font-semibold text-text transition duration-300 ease-premium hover:-translate-y-0.5 hover:border-espresso/30 hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .soft-card {
+    @apply rounded-[1.75rem] border border-line/70 bg-surface/95 shadow-card;
+  }
+
+  .soft-panel {
+    @apply rounded-[1.5rem] border border-line/70 bg-surface-muted/80 shadow-card;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-line/70 bg-surface px-4 py-3 text-sm text-text placeholder:text-muted/70 transition focus:border-terracotta/50 focus:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-terracotta/20;
+  }
+
+  .badge-soft {
+    @apply inline-flex items-center rounded-full border border-line/70 bg-canvas/75 px-3 py-1 text-xs font-medium text-muted;
+  }
+
+  .menu-item-card {
+    @apply rounded-[1.25rem] border border-line/70 bg-canvas/60 px-4 py-4 transition duration-300 ease-premium hover:border-terracotta/25 hover:bg-surface;
+  }
+}
